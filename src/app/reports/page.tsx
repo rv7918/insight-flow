@@ -1,9 +1,11 @@
-"use client";
-
 import SalesReportChart from "./components/SalesReportChart";
 import ReportRecommendations from "./components/ReportRecommendations";
+import { getSalesReportData } from "../api/salesReport/route";
 
-export default function ReportsPage() {
+export default async function ReportsPage() {
+  // Fetch data on the server
+  const salesReportData = await getSalesReportData();
+
   return (
     <div className="p-8">
       {/* Header with filters */}
@@ -87,7 +89,7 @@ export default function ReportsPage() {
         </div>
 
         {/* Chart */}
-        <SalesReportChart />
+        <SalesReportChart data={salesReportData} />
       </div>
 
       {/* InsightFlow Recommendations */}
