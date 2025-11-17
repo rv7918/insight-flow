@@ -1,12 +1,16 @@
-"use client";
-
 import SalesChart from "./components/SalesChart";
 import RevenueChart from "./components/RevenueChart";
 import Recommendations from "./components/Recommendations";
 import ChurnCard from "./components/ChurnCard";
 import Statistics from "./components/Statistics";
+import { getSalesData } from "./api/sales/route";
+import { getRevenueData } from "./api/revenue/route";
 
-export default function Home() {
+export default async function Home() {
+  // Fetch data on the server - directly import the function (better than fetch for internal APIs)
+  const salesData = await getSalesData();
+  const revenueData = await getRevenueData();
+  
   return (
     <div className="p-8">
       <h1 className="text-3xl font-semibold text-gray-900 mb-8">
@@ -15,8 +19,8 @@ export default function Home() {
 
       {/* Top Row: Sales Performance and Revenue Forecast */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <SalesChart />
-        <RevenueChart />
+        <SalesChart data={salesData} />
+        <RevenueChart data={revenueData} />
       </div>
       {/* Bottom Row: Recommendations and Statistics */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
