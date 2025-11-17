@@ -10,19 +10,17 @@ import {
     ResponsiveContainer,
   } from "recharts";
 
-  // Sample data for Revenue Forecast
-const revenueData = [
-    { day: "MON", revenue: 800 },
-    { day: "TUE", revenue: 950 },
-    { day: "WED", revenue: 1150 },
-    { day: "THU", revenue: 1300 },
-    { day: "FRI", revenue: 1400 },
-    { day: "SAT", revenue: 1200 },
-    { day: "SUN", revenue: 1100 },
-  ];
+  interface RevenueData {
+    day: string;
+    revenue: number;
+  }
+  
+  interface RevenueChartProps {
+    data: RevenueData[];
+  }
   
 
-export default function RevenueChart() {
+export default function RevenueChart({ data }: RevenueChartProps) {
   return (
     <>
       {/* Revenue Forecast */}
@@ -44,7 +42,7 @@ export default function RevenueChart() {
       </div>
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={revenueData}>
+          <LineChart data={data}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
             <XAxis
               dataKey="day"

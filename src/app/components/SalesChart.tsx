@@ -9,21 +9,14 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-// Sample data for Sales Performance
-const salesData = [
-  { month: "JAN", sales: 1200 },
-  { month: "FEB", sales: 1900 },
-  { month: "MAR", sales: 3000 },
-  { month: "APR", sales: 2800 },
-  { month: "MAY", sales: 3200 },
-  { month: "JUN", sales: 3500 },
-  { month: "JUL", sales: 3800 },
-  { month: "AUG", sales: 3348 },
-  { month: "SEP", sales: 4000 },
-  { month: "OCT", sales: 4200 },
-  { month: "NOV", sales: 4500 },
-  { month: "DEC", sales: 4700 },
-];
+interface SalesData {
+  month: string;
+  sales: number;
+}
+
+interface SalesChartProps {
+  data: SalesData[];
+}
 
 const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
@@ -45,7 +38,7 @@ const CustomTooltip = ({ active, payload }: any) => {
   return null;
 };
 
-export default function SalesChart() {
+export default function SalesChart({ data }: SalesChartProps) {
   return (
     <>
       {/* Sales Performance Overview */}
@@ -68,7 +61,7 @@ export default function SalesChart() {
         </div>
         <div className="h-64 mb-4">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={salesData}>
+            <LineChart data={data}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
               <XAxis
                 dataKey="month"
