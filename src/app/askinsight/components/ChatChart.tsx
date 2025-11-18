@@ -39,10 +39,12 @@ const CustomTooltip = ({ active, payload }: any) => {
 
 export default function ChatChart({ title, data }: ChatChartProps) {
   // Find the month with the highest Product value (April in the example)
-  const maxProductMonth = data.reduce((max, item) => 
-    item.Product > max.Product ? item : max
-  );
-  const maxProductIndex = data.findIndex(item => item.month === maxProductMonth.month);
+  const maxProductMonth = data.length > 0 
+    ? data.reduce((max, item) => item.Product > max.Product ? item : max)
+    : { month: '', Product: 0 };
+  const maxProductIndex = data.length > 0 
+    ? data.findIndex(item => item.month === maxProductMonth.month)
+    : -1;
 
   return (
     <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-100">
@@ -75,12 +77,14 @@ export default function ChatChart({ title, data }: ChatChartProps) {
               }}
             />
             <Tooltip content={<CustomTooltip />} />
-            <ReferenceLine
-              x={data[maxProductIndex].month}
-              stroke="#9ca3af"
-              strokeDasharray="3 3"
-              strokeWidth={1}
-            />
+            {maxProductIndex >= 0 && (
+              <ReferenceLine
+                x={data[maxProductIndex].month}
+                stroke="#9ca3af"
+                strokeDasharray="3 3"
+                strokeWidth={1}
+              />
+            )}
             <Line
               type="monotone"
               dataKey="Product"

@@ -13,19 +13,19 @@ export default async function ReportsPage() {
         <h1 className="text-3xl font-semibold text-gray-900">Report Builder</h1>
         <div className="flex flex-wrap items-center gap-3">
           {/* Filter Dropdowns */}
-          <select id="date" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <select id="date" aria-label="Date" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option>Date</option>
             <option>Last 7 days</option>
             <option>Last 30 days</option>
             <option>Last 12 months</option>
           </select>
-          <select id="region" autoComplete="off" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <select id="region" aria-label="Region" autoComplete="off" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option>Region</option>
             <option>North America</option>
             <option>Europe</option>
             <option>Asia</option>
           </select>
-          <select id="product" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <select id="product" aria-label="Product" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option>Product</option>
             <option>All Products</option>
             <option>Product A</option>
