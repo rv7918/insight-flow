@@ -1,5 +1,6 @@
 import SalesReportChart from "./components/SalesReportChart";
 import ReportRecommendations from "./components/ReportRecommendations";
+import ReportFilters from "./components/ReportFilters";
 import { getSalesReportData } from "../api/salesReport/route";
 
 export default async function ReportsPage() {
@@ -11,45 +12,7 @@ export default async function ReportsPage() {
       {/* Header with filters */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
         <h1 className="text-3xl font-semibold text-gray-900">Report Builder</h1>
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Filter Dropdowns */}
-          <select id="date" aria-label="Date" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option>Date</option>
-            <option>Last 7 days</option>
-            <option>Last 30 days</option>
-            <option>Last 12 months</option>
-          </select>
-          <select id="region" aria-label="Region" autoComplete="off" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option>Region</option>
-            <option>North America</option>
-            <option>Europe</option>
-            <option>Asia</option>
-          </select>
-          <select id="product" aria-label="Product" className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option>Product</option>
-            <option>All Products</option>
-            <option>Product A</option>
-            <option>Product B</option>
-          </select>
-          
-          {/* Export Button */}
-          <div className="relative">
-            <button className="px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-medium hover:bg-gray-800 flex items-center gap-2">
-              Export
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-          </div>
-        </div>
+        <ReportFilters />
       </div>
 
       {/* Statistics Section */}
