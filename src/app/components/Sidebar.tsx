@@ -8,7 +8,7 @@ const navItems = [
   { name: 'Insight Center', href: '/' },
   { name: 'AskInsight', href: '/askinsight' },
   { name: 'Reports', href: '/reports' },
-  { name: 'Settings', href: '/settings' },
+  // { name: 'Settings', href: '/settings' },
 ];
 
 export default function Sidebar() {
