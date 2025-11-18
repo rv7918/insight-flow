@@ -13,7 +13,7 @@ export default function Recommendations() {
               Your conversion rate dropped 3% after the recent campaign —
               consider retargeting inactive users.
             </p>
-            <button className="ml-4 px-4 py-2 text-sm font-medium bg-slate-900 hover:bg-slate-700 rounded-lg whitespace-nowrap">
+            <button className="ml-4 px-4 py-2 text-sm font-medium bg-slate-700 text-white hover:bg-slate-500 rounded-lg whitespace-nowrap">
               View report
             </button>
           </div>
@@ -22,7 +22,7 @@ export default function Recommendations() {
               Revenue forecast exceeds targets; scale ad spend in top-performing
               regions.
             </p>
-            <button className="ml-4 px-4 py-2 text-sm font-medium bg-slate-900 hover:bg-slate-700 rounded-lg whitespace-nowrap">
+            <button className="ml-4 px-4 py-2 text-sm font-medium text-white bg-slate-700 hover:bg-slate-500 rounded-lg whitespace-nowrap">
               View report
             </button>
           </div>
@@ -31,7 +31,7 @@ export default function Recommendations() {
               Customer churn is trending up among new subscribers — review
               onboarding flow.
             </p>
-            <button className="ml-4 px-4 py-2 text-sm font-medium bg-slate-900 hover:bg-slate-700 rounded-lg whitespace-nowrap">
+            <button className="ml-4 px-4 py-2 text-white text-sm font-medium bg-slate-700 hover:bg-slate-500 rounded-lg whitespace-nowrap">
               View report
             </button>
           </div>
